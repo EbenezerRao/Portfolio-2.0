@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from "next";
 
+import { SiteFooter } from "@/components/layout/site-footer";
+import { SiteHeader } from "@/components/layout/site-header";
 import { siteConfig } from "@/config/site";
 import { fontVariables } from "@/lib/fonts";
 
@@ -39,8 +41,20 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={fontVariables}>
-      <body>{children}</body>
+    <html lang="en" id="top" className={fontVariables}>
+      <body className="flex min-h-dvh flex-col">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:border-2 focus:border-line focus:bg-accent focus:px-4 focus:py-2 focus:font-mono focus:text-label focus:uppercase focus:text-accent-foreground focus:shadow-hard-sm"
+        >
+          Skip to content
+        </a>
+        <SiteHeader />
+        <div id="main-content" className="flex-1">
+          {children}
+        </div>
+        <SiteFooter />
+      </body>
     </html>
   );
 }

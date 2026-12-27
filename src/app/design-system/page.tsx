@@ -1,9 +1,16 @@
 import type { Metadata } from "next";
 import { ArrowUpRight } from "lucide-react";
 
+import { Container } from "@/components/layout/container";
+import { Section } from "@/components/layout/section";
+import { BentoGrid, BentoLinkTile, BentoTile } from "@/components/ui/bento";
+import { Button, ButtonLink } from "@/components/ui/button";
+import { Heading, Label, Text } from "@/components/ui/typography";
+
 /**
- * Internal design-system specimen used to review tokens during development.
- * Excluded from search indexing. Can be removed or gated before launch.
+ * Internal design-system specimen used to review tokens and base components
+ * during development. Excluded from search indexing. Remove or gate before
+ * launch.
  */
 export const metadata: Metadata = {
   title: "Design System",
@@ -20,101 +27,113 @@ const colorTokens = [
   { name: "accent", className: "bg-accent" },
 ] as const;
 
-const typeScale = [
-  { name: "display-xl", className: "font-display text-display-xl" },
-  { name: "display-lg", className: "font-display text-display-lg" },
-  { name: "display-md", className: "font-display text-display-md" },
-  { name: "heading", className: "font-sans text-heading font-semibold" },
-  { name: "lead", className: "font-sans text-lead" },
-  { name: "base", className: "font-sans text-base" },
-  { name: "label", className: "font-mono text-label uppercase" },
-] as const;
-
-function SectionLabel({ index, children }: { index: string; children: string }) {
-  return (
-    <h2 className="flex items-baseline gap-3 border-b-2 border-line pb-3 font-mono text-label uppercase">
-      <span className="text-accent">{index}</span>
-      {children}
-    </h2>
-  );
-}
+const headingSpecimens = ["display-xl", "display-lg", "display-md", "heading"] as const;
 
 export default function DesignSystemPage() {
   return (
-    <main className="mx-auto flex max-w-page flex-col gap-20 px-6 py-12 sm:px-10 sm:py-16">
-      <header className="flex flex-col gap-6">
-        <p className="font-mono text-label uppercase text-muted">
-          Internal · Not indexed
-        </p>
-        <h1 className="font-display text-display-lg">
+    <Container as="main" className="pb-24">
+      <header className="flex flex-col gap-6 pt-12 sm:pt-16">
+        <Label>Internal · Not indexed</Label>
+        <Heading as="h1" size="display-lg">
           Design <em className="italic">system</em>
-        </h1>
-        <p className="max-w-prose text-lead text-muted">
-          Foundation tokens for Portfolio 2.0: warm paper and ink, one signal
-          colour, editorial serif display type, technical sans and mono, hard
-          borders and offset shadows.
-        </p>
+        </Heading>
+        <Text size="lead" tone="muted" className="max-w-prose">
+          Tokens and base components for Portfolio 2.0. Warm paper and ink, one
+          signal colour, editorial serif display type, technical sans and mono,
+          hard borders and offset shadows.
+        </Text>
       </header>
 
-      <section className="flex flex-col gap-8">
-        <SectionLabel index="01">Colour</SectionLabel>
+      <Section id="colour" index="01" label="Tokens" title="Colour">
         <ul className="grid grid-cols-2 gap-4 sm:grid-cols-4 lg:grid-cols-7">
           {colorTokens.map((token) => (
             <li key={token.name} className="flex flex-col gap-2">
-              <div
-                className={`aspect-square border-2 border-line ${token.className}`}
-              />
-              <span className="font-mono text-label">{token.name}</span>
+              <div className={`aspect-square border-2 border-line ${token.className}`} />
+              <Label tone="default" className="normal-case">
+                {token.name}
+              </Label>
             </li>
           ))}
         </ul>
-      </section>
+      </Section>
 
-      <section className="flex flex-col gap-8">
-        <SectionLabel index="02">Typography</SectionLabel>
+      <Section id="typography" index="02" label="Tokens" title="Typography">
         <ul className="flex flex-col divide-y divide-line-subtle">
-          {typeScale.map((step) => (
+          {headingSpecimens.map((size) => (
             <li
-              key={step.name}
+              key={size}
               className="grid gap-2 py-6 md:grid-cols-[10rem_1fr] md:items-baseline"
             >
-              <span className="font-mono text-label uppercase text-muted">
-                {step.name}
-              </span>
-              <span className={`truncate ${step.className}`}>
+              <Label>Heading · {size}</Label>
+              <Heading as="p" size={size} className="truncate">
                 Engineering, considered.
-              </span>
+              </Heading>
             </li>
           ))}
+          <li className="grid gap-2 py-6 md:grid-cols-[10rem_1fr] md:items-baseline">
+            <Label>Text · lead</Label>
+            <Text size="lead">Clear thinking, shipped carefully, maintained over time.</Text>
+          </li>
+          <li className="grid gap-2 py-6 md:grid-cols-[10rem_1fr] md:items-baseline">
+            <Label>Text · base</Label>
+            <Text className="max-w-prose">
+              Body copy sits at a comfortable reading measure with generous line
+              height, so longer case studies stay easy to follow.
+            </Text>
+          </li>
+          <li className="grid gap-2 py-6 md:grid-cols-[10rem_1fr] md:items-baseline">
+            <Label>Label</Label>
+            <Label tone="default">2026 · Next.js · TypeScript</Label>
+          </li>
         </ul>
-      </section>
+      </Section>
 
-      <section className="flex flex-col gap-8">
-        <SectionLabel index="03">Surfaces &amp; bento grid</SectionLabel>
-        <div className="grid auto-rows-[10rem] grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <div className="flex flex-col justify-between border-2 border-line bg-surface p-5 shadow-hard sm:col-span-2 sm:row-span-2">
-            <span className="font-mono text-label uppercase text-muted">
-              Tile · surface · shadow-hard
-            </span>
-            <p className="font-display text-display-md">Primary tile</p>
-          </div>
-          <div className="flex flex-col justify-between border-2 border-line bg-surface-sunken p-5">
-            <span className="font-mono text-label uppercase text-muted">
-              surface-sunken
-            </span>
-            <p className="text-heading font-semibold">Secondary</p>
-          </div>
-          <div className="flex flex-col justify-between border-2 border-line bg-accent p-5 text-accent-foreground">
-            <span className="font-mono text-label uppercase">accent</span>
-            <p className="text-heading font-semibold">Signal</p>
-          </div>
-          <a
-            href="#"
-            className="group flex flex-col justify-between border-2 border-line bg-surface p-5 shadow-hard-sm transition-[translate,box-shadow] duration-200 ease-out-expo hover:translate-0.5 hover:shadow-none sm:col-span-2"
-          >
-            <span className="font-mono text-label uppercase text-muted">
-              Interactive tile · hover / focus
-            </span>
+      <Section id="actions" index="03" label="Components" title="Actions">
+        <div className="flex flex-wrap items-center gap-4">
+          <Button>Primary</Button>
+          <Button variant="secondary">Secondary</Button>
+          <Button variant="accent">Accent</Button>
+          <Button size="sm" variant="secondary">
+            Small
+          </Button>
+          <Button disabled>Disabled</Button>
+          <ButtonLink href="/" variant="secondary">
+            Internal link
+          </ButtonLink>
+          <ButtonLink href="https://github.com/EbenezerRao" external variant="secondary">
+            External link
+          </ButtonLink>
+        </div>
+      </Section>
+
+      <Section
+        id="bento"
+        index="04"
+        label="Components"
+        title="Bento grid"
+        description="Four tones, column and row spans, one elevated primary tile, and a whole-tile link. Collapses to a single column on mobile."
+      >
+        <BentoGrid>
+          <BentoTile colSpan={2} rowSpan={2} elevated>
+            <Label>Tile · surface · elevated · 2×2</Label>
+            <Heading as="p" size="display-md">
+              Primary tile
+            </Heading>
+          </BentoTile>
+          <BentoTile tone="sunken">
+            <Label>sunken</Label>
+            <Heading as="p">Secondary</Heading>
+          </BentoTile>
+          <BentoTile tone="accent">
+            <Label tone="current">accent</Label>
+            <Heading as="p">Signal</Heading>
+          </BentoTile>
+          <BentoTile tone="inverse">
+            <Label tone="current">inverse</Label>
+            <Heading as="p">Contrast</Heading>
+          </BentoTile>
+          <BentoLinkTile href="#bento">
+            <Label>Link tile · hover / focus</Label>
             <span className="flex items-center justify-between text-heading font-semibold">
               Pressable
               <ArrowUpRight
@@ -122,9 +141,15 @@ export default function DesignSystemPage() {
                 className="size-8 transition-transform duration-200 ease-out-expo group-hover:-translate-y-1 group-hover:translate-x-1"
               />
             </span>
-          </a>
-        </div>
-      </section>
-    </main>
+          </BentoLinkTile>
+          <BentoTile tone="sunken" colSpan={4}>
+            <Label>Full width · colSpan 4</Label>
+            <Text tone="muted" className="max-w-prose">
+              Wide tiles suit summaries, timelines, or a featured case study.
+            </Text>
+          </BentoTile>
+        </BentoGrid>
+      </Section>
+    </Container>
   );
 }

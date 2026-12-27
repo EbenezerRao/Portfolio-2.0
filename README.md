@@ -44,9 +44,14 @@ npm run dev        # http://localhost:3000
 ```
 src/
   app/              Routes, root layout, global styles + design tokens
-    design-system/  Internal token specimen page (noindex)
-  config/           Site-wide config (name, URL, SEO defaults)
-  lib/              Framework-agnostic utilities (fonts)
+    design-system/  Internal token & component specimen page (noindex)
+  components/
+    layout/         Page shell (Container, Section, SiteHeader, MobileNav, SiteFooter)
+    ui/             Design-system primitives (Bento, Button, Typography)
+  config/           Site-wide config and navigation definitions
+  content/          Typed portfolio content store (placeholders until populated)
+  lib/              Framework-agnostic utilities (fonts, cn)
+  types/            Shared TypeScript domain types
 ```
 
 New folders (`components/`, `features/`, `content/`, …) get added when the

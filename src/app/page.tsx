@@ -1,24 +1,18 @@
 import { Container } from "@/components/layout/container";
-import { ButtonLink } from "@/components/ui/button";
-import { Heading, Label } from "@/components/ui/typography";
+import { CapabilitiesSection } from "@/features/home/capabilities-section";
+import { ContactSection } from "@/features/home/contact-section";
+import { ExperienceSection } from "@/features/home/experience-section";
+import { HeroSection } from "@/features/home/hero-section";
+import { WorkSection } from "@/features/home/work-section";
 
-/**
- * TEMPORARY placeholder. The real homepage is intentionally out of scope for
- * the foundation milestones and will replace this file.
- */
 export default function Home() {
   return (
-    <Container
-      as="main"
-      className="flex min-h-[calc(100dvh-12rem)] flex-col justify-between gap-12 py-12 sm:py-16"
-    >
-      <Label>Portfolio 2.0 · Foundation build</Label>
-      <Heading as="h1" size="display-xl">
-        Under construction.
-      </Heading>
-      <ButtonLink href="/design-system" variant="secondary" className="self-start">
-        View design system →
-      </ButtonLink>
+    <Container as="main" className="pb-12">
+      <HeroSection />
+      <WorkSection />
+      <CapabilitiesSection />
+      <ExperienceSection />
+      <ContactSection />
     </Container>
   );
 }

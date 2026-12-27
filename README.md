@@ -47,9 +47,11 @@ src/
     design-system/  Internal token & component specimen page (noindex)
   components/
     layout/         Page shell (Container, Section, SiteHeader, MobileNav, SiteFooter)
-    ui/             Design-system primitives (Bento, Button, Typography)
+    ui/             Design-system primitives (Bento, Button, Reveal, Typography)
   config/           Site-wide config and navigation definitions
   content/          Typed portfolio content store (placeholders until populated)
+  features/
+    home/           Homepage sections (Hero, Work, Capabilities, Experience, Contact)
   lib/              Framework-agnostic utilities (fonts, cn)
   types/            Shared TypeScript domain types
 ```

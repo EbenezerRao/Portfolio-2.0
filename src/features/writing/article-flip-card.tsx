@@ -15,32 +15,56 @@ type ArticleFlipCardProps = {
   featured?: boolean;
 };
 
+function getPlatformCtaLabel(article: Article): string {
+  if (article.externalSource) {
+    const source = article.externalSource.trim();
+    if (source.toLowerCase() === "diff") return "Read the full article on Diff";
+    return `Continue reading on ${source}`;
+  }
+  if (!article.externalUrl) {
+    return article.isSample
+      ? "External publication link pending"
+      : "Read the full article";
+  }
+  try {
+    const host = new URL(article.externalUrl).hostname.toLowerCase();
+    if (host.includes("medium.com")) return "Continue reading on Medium";
+    if (host.includes("diff.wikimedia.org")) return "Read the full article on Diff";
+    if (host.includes("dev.to")) return "Continue reading on DEV";
+    if (host.includes("hashnode")) return "Continue reading on Hashnode";
+    if (host.includes("substack.com")) return "Continue reading on Substack";
+    return `Continue reading on ${host.replace(/^www\./, "")}`;
+  } catch {
+    return "Continue reading on external platform";
+  }
+}
+
 /**
- * Interactive 3D editorial flip card.
+ * Interactive 3D editorial flip card with blurred "READ MORE ↗" cover overlay.
  *
  * Interaction model:
- * - Desktop: hover previews the back side; clicking the flip button pins/unpins.
- * - Mobile: tap the card or the flip button to flip between front & back.
- * - Keyboard: dedicated flip buttons on both faces + direct "Read Article" link
- *   without nesting links inside buttons.
- * - Reduced motion: disables 3D rotation and switches faces cleanly via opacity.
+ * - Desktop hover (or mobile tap on the cover image) blurs, darkens, and fades
+ *   the cover image and reveals a prominent centered "READ MORE ↗" overlay with
+ *   the publishing platform label.
+ * - Clicking/tapping "Flip for summary" triggers the 3D 180° flip to the back
+ *   face (summary, tags, Read More CTA, and "Flip back").
+ * - Keyboard accessible (no nested links) and reduced-motion safe.
  */
 export function ArticleFlipCard({
   article,
   featured = false,
 }: ArticleFlipCardProps) {
-  const [pinned, setPinned] = useState(false);
-  const [hovered, setHovered] = useState(false);
+  const [isFlipped, setIsFlipped] = useState(false);
+  const [overlayOpen, setOverlayOpen] = useState(false);
   const prefersReducedMotion = useReducedMotion();
 
-  const isFlipped = pinned || hovered;
   const isExternal = Boolean(article.externalUrl);
   const href = article.externalUrl ?? `/writing/${article.slug}`;
+  const platformLabel = getPlatformCtaLabel(article);
 
   return (
     <article
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
+      onMouseLeave={() => setOverlayOpen(false)}
       className={cn(
         "group relative [perspective:1200px]",
         featured ? "min-h-[26rem] sm:min-h-[27rem]" : "min-h-[24rem]",
@@ -63,10 +87,10 @@ export function ArticleFlipCard({
             prefersReducedMotion && isFlipped && "pointer-events-none opacity-0",
           )}
         >
-          {/* Cover image */}
+          {/* Cover image with blurred & faded READ MORE overlay */}
           <div
-            onClick={() => setPinned(true)}
-            className="relative aspect-[16/10] w-full cursor-pointer overflow-hidden border-b border-line-subtle bg-surface-sunken"
+            onClick={() => setOverlayOpen((prev) => !prev)}
+            className="relative aspect-[16/10] w-full cursor-pointer overflow-hidden border-b border-line-subtle bg-foreground"
           >
             <Image
               src={article.coverImage}
@@ -77,17 +101,87 @@ export function ArticleFlipCard({
                   ? "(max-width: 1024px) 100vw, 55vw"
                   : "(max-width: 768px) 100vw, 33vw"
               }
-              className="object-cover transition-transform duration-500 ease-out-expo group-hover:scale-[1.03]"
+              className={cn(
+                "object-cover transition-[transform,filter,opacity] duration-300 ease-out-expo",
+                !prefersReducedMotion &&
+                  "group-hover:scale-105 group-hover:blur-md group-focus-within:blur-md",
+                "group-hover:opacity-40 group-focus-within:opacity-40",
+                overlayOpen &&
+                  (prefersReducedMotion
+                    ? "opacity-40"
+                    : "scale-105 opacity-40 blur-md"),
+              )}
             />
-            <div className="absolute left-3 top-3 flex flex-wrap items-center gap-2">
+
+            {/* Category & platform badges (fade slightly when overlay opens) */}
+            <div
+              className={cn(
+                "absolute left-3 top-3 z-10 flex flex-wrap items-center gap-2 transition-opacity duration-200",
+                "group-hover:opacity-25",
+                overlayOpen && "opacity-25",
+              )}
+            >
               <span className="rounded-sm border border-line bg-background/95 px-2.5 py-1 font-mono text-[0.6875rem] uppercase tracking-[0.06em] text-foreground">
                 {article.category}
               </span>
+              {isExternal && article.externalSource && (
+                <span className="rounded-sm border border-line bg-foreground/90 px-2 py-1 font-mono text-[0.625rem] uppercase tracking-[0.06em] text-background">
+                  {article.externalSource} ↗
+                </span>
+              )}
               {article.isSample && (
                 <span className="rounded-sm bg-accent px-2 py-1 font-mono text-[0.625rem] uppercase tracking-[0.06em] text-accent-foreground">
                   Sample draft
                 </span>
               )}
+            </div>
+
+            {/* Blurred & darkened READ MORE overlay */}
+            <div
+              className={cn(
+                "absolute inset-0 z-20 flex flex-col items-center justify-center gap-3 bg-foreground/60 p-6 text-center backdrop-blur-sm transition-[opacity,transform] duration-300 ease-out-expo",
+                "pointer-events-none opacity-0 group-hover:pointer-events-auto group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:opacity-100",
+                overlayOpen && "pointer-events-auto opacity-100",
+              )}
+            >
+              <div
+                onClick={(e) => e.stopPropagation()}
+                className={cn(
+                  "flex flex-col items-center gap-2.5 transition-transform duration-300 ease-out-expo",
+                  !prefersReducedMotion &&
+                    "translate-y-2 group-hover:translate-y-0 group-focus-within:translate-y-0",
+                  !prefersReducedMotion && overlayOpen && "translate-y-0",
+                )}
+              >
+                {isExternal ? (
+                  <a
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    tabIndex={isFlipped ? -1 : 0}
+                    className="inline-flex h-11 items-center gap-2 rounded-sm border-[1.5px] border-background bg-accent px-5 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-accent-foreground shadow-hard-sm transition-[translate,box-shadow,opacity] duration-150 hover:-translate-y-0.5 hover:opacity-95"
+                  >
+                    <span>READ MORE</span>
+                    <ArrowUpRight aria-hidden="true" className="size-4" />
+                    <span className="sr-only">
+                      — {article.title} ({platformLabel}, opens in a new tab)
+                    </span>
+                  </a>
+                ) : (
+                  <Link
+                    href={href}
+                    tabIndex={isFlipped ? -1 : 0}
+                    className="inline-flex h-11 items-center gap-2 rounded-sm border-[1.5px] border-background bg-accent px-5 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-accent-foreground shadow-hard-sm transition-[translate,box-shadow,opacity] duration-150 hover:-translate-y-0.5 hover:opacity-95"
+                  >
+                    <span>READ MORE</span>
+                    <ArrowUpRight aria-hidden="true" className="size-4" />
+                  </Link>
+                )}
+
+                <span className="rounded-sm bg-foreground/75 px-3 py-1 font-mono text-[0.6875rem] tracking-[0.04em] text-background">
+                  {platformLabel}
+                </span>
+              </div>
             </div>
           </div>
 
@@ -116,9 +210,12 @@ export function ArticleFlipCard({
             <div className="flex items-center justify-between gap-3 border-t border-line-subtle pt-3">
               <button
                 type="button"
-                aria-pressed={pinned}
+                aria-pressed={isFlipped}
                 tabIndex={isFlipped ? -1 : 0}
-                onClick={() => setPinned(true)}
+                onClick={() => {
+                  setOverlayOpen(false);
+                  setIsFlipped(true);
+                }}
                 className="inline-flex items-center gap-1.5 font-mono text-label uppercase text-muted transition-colors hover:text-accent"
               >
                 <RotateCw aria-hidden="true" className="size-3.5 text-accent" />
@@ -133,10 +230,10 @@ export function ArticleFlipCard({
                   tabIndex={isFlipped ? -1 : 0}
                   className="inline-flex items-center gap-1 font-mono text-label uppercase text-foreground transition-colors hover:text-accent"
                 >
-                  <span>Read</span>
+                  <span>Read More</span>
                   <ArrowUpRight aria-hidden="true" className="size-3.5" />
                   <span className="sr-only">
-                    {article.title} (opens in a new tab)
+                    {article.title} ({platformLabel}, opens in a new tab)
                   </span>
                 </a>
               ) : (
@@ -164,7 +261,22 @@ export function ArticleFlipCard({
               "pointer-events-none opacity-0",
           )}
         >
-          <div className="flex flex-col gap-3">
+          {/* Subtle blurred cover backdrop on back face */}
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+            <Image
+              src={article.coverImage}
+              alt=""
+              fill
+              sizes="(max-width: 768px) 100vw, 45vw"
+              className={cn(
+                "scale-105 object-cover opacity-20",
+                !prefersReducedMotion && "blur-md",
+              )}
+            />
+            <div className="absolute inset-0 bg-foreground/80 backdrop-blur-md" />
+          </div>
+
+          <div className="relative z-10 flex flex-col gap-3">
             <div className="flex items-center justify-between gap-3">
               <Label tone="current" className="text-accent">
                 {article.category}
@@ -183,7 +295,7 @@ export function ArticleFlipCard({
             </p>
           </div>
 
-          <div className="flex flex-col gap-4">
+          <div className="relative z-10 flex flex-col gap-4">
             <ul className="flex flex-wrap gap-1.5" aria-label="Article tags">
               {article.tags.map((tag) => (
                 <li
@@ -195,39 +307,41 @@ export function ArticleFlipCard({
               ))}
             </ul>
 
-            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-background/20 pt-4">
+            <div className="flex flex-wrap items-end justify-between gap-3 border-t border-background/20 pt-4">
               {isExternal ? (
-                <a
-                  href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  tabIndex={isFlipped ? 0 : -1}
-                  className="inline-flex h-9 items-center gap-2 rounded-sm border border-accent bg-accent px-4 font-mono text-label uppercase text-accent-foreground transition-opacity hover:opacity-90"
-                >
-                  <span>Read Article</span>
-                  <ArrowUpRight aria-hidden="true" className="size-3.5" />
-                  <span className="sr-only">
-                    {article.title} (opens in a new tab)
+                <div className="flex flex-col gap-1.5">
+                  <span className="font-mono text-[0.625rem] uppercase tracking-[0.08em] opacity-75">
+                    {platformLabel}
                   </span>
-                </a>
+                  <a
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    tabIndex={isFlipped ? 0 : -1}
+                    className="inline-flex h-10 w-fit items-center gap-2 rounded-sm border border-accent bg-accent px-4 font-mono text-label uppercase text-accent-foreground shadow-hard-sm transition-[translate,opacity] duration-150 hover:-translate-y-0.5 hover:opacity-95"
+                  >
+                    <span>READ MORE</span>
+                    <ArrowUpRight aria-hidden="true" className="size-4" />
+                    <span className="sr-only">
+                      — {article.title} ({platformLabel}, opens in a new tab)
+                    </span>
+                  </a>
+                </div>
               ) : (
                 <Link
                   href={href}
                   tabIndex={isFlipped ? 0 : -1}
                   className="inline-flex h-9 items-center gap-2 rounded-sm border border-accent bg-accent px-4 font-mono text-label uppercase text-accent-foreground transition-opacity hover:opacity-90"
                 >
-                  <span>Read Article</span>
-                  <BookOpen aria-hidden="true" className="size-3.5" />
+                  <span>READ MORE</span>
+                  <ArrowUpRight aria-hidden="true" className="size-3.5" />
                 </Link>
               )}
 
               <button
                 type="button"
                 tabIndex={isFlipped ? 0 : -1}
-                onClick={() => {
-                  setPinned(false);
-                  setHovered(false);
-                }}
+                onClick={() => setIsFlipped(false)}
                 className="inline-flex items-center gap-1.5 font-mono text-label uppercase opacity-75 transition-opacity hover:opacity-100"
               >
                 <RotateCw aria-hidden="true" className="size-3.5" />

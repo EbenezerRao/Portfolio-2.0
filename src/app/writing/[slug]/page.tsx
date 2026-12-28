@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { ArrowLeft, ArrowRight, Clock } from "lucide-react";
 
 import { Container } from "@/components/layout/container";
@@ -10,9 +10,7 @@ import { articles, getArticleBySlug } from "@/content/articles";
 import { ShareArticleButton } from "@/features/writing/share-article-button";
 
 export function generateStaticParams() {
-  return articles
-    .filter((a) => !a.externalUrl)
-    .map((article) => ({ slug: article.slug }));
+  return articles.map((article) => ({ slug: article.slug }));
 }
 
 export async function generateMetadata({
@@ -36,7 +34,8 @@ export default async function ArticleDetailPage({
 }) {
   const { slug } = await params;
   const article = getArticleBySlug(slug);
-  if (!article || article.externalUrl) notFound();
+  if (!article) notFound();
+  if (article.externalUrl) redirect(article.externalUrl);
 
   const sections = article.sections ?? [];
   const showToc = sections.length >= 2;

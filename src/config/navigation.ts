@@ -10,5 +10,5 @@ export const primaryNav: readonly NavItem[] = [
   { label: "Lab", href: "/#lab" },
   { label: "Journey", href: "/#experience" },
   { label: "Contact", href: "/#contact" },
-  { label: "Arcade", href: "/play" },
+  { label: "Arcade", href: "/arcade" },
 ];

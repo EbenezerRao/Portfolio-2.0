@@ -68,6 +68,8 @@ export function NavLinks({ items }: NavLinksProps) {
           const anchorId = getAnchorId(item.href);
           const isRouteActive =
             (!anchorId && pathname === item.href) ||
+            (item.href === "/arcade" &&
+              (pathname.startsWith("/arcade") || pathname === "/play")) ||
             (anchorId === "writing" && pathname.startsWith("/writing")) ||
             (anchorId === "work" && pathname.startsWith("/projects"));
           const isAnchorActive =
@@ -86,10 +88,10 @@ export function NavLinks({ items }: NavLinksProps) {
                 }}
                 className={cn(
                   "relative py-1 font-mono text-label uppercase transition-colors duration-150",
-                  item.href === "/play" && !isActive && "text-accent hover:text-foreground",
+                  item.href === "/arcade" && !isActive && "text-accent hover:text-foreground",
                   isActive
                     ? "text-foreground"
-                    : item.href !== "/play" && "text-muted hover:text-foreground",
+                    : item.href !== "/arcade" && "text-muted hover:text-foreground",
                 )}
               >
                 {item.label}

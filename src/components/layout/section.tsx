@@ -38,18 +38,19 @@ export function Section({
     <section
       id={id}
       aria-labelledby={titleId}
-      className={cn("flex scroll-mt-24 flex-col gap-10 py-16 sm:py-24", className)}
+      className={cn("flex scroll-mt-24 flex-col gap-10 py-14 sm:py-20", className)}
       {...props}
     >
       <header className="flex flex-col gap-5">
         {hasRule && (
-          <div className="flex items-baseline gap-3 border-b-2 border-line pb-3">
+          <div className="flex items-center gap-3 border-b border-line-subtle pb-3">
             {index && (
               <Label tone="accent" aria-hidden="true">
                 {index}
               </Label>
             )}
-            {label && <Label tone="default">{label}</Label>}
+            <span aria-hidden="true" className="h-px w-4 bg-line-subtle" />
+            {label && <Label tone="muted">{label}</Label>}
           </div>
         )}
         <Heading id={titleId} as="h2" size="display-md">

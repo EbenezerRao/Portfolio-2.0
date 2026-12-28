@@ -33,10 +33,10 @@ export function buttonStyles({
   size = "md",
 }: ButtonStyleOptions = {}) {
   return cn(
-    "inline-flex select-none items-center justify-center gap-2 border-2 border-line",
+    "inline-flex select-none items-center justify-center gap-2 rounded-sm border-[1.5px] border-line",
     "font-mono text-label uppercase shadow-hard-sm",
-    "transition-[translate,box-shadow] duration-200 ease-out-expo",
-    "hover:translate-0.5 hover:shadow-none active:translate-[0.1875rem] active:shadow-none",
+    "transition-[translate,box-shadow,background-color,border-color,color] duration-200 ease-out-expo",
+    "hover:-translate-y-0.5 hover:shadow-hard active:translate-0.5 active:shadow-none",
     "disabled:pointer-events-none disabled:opacity-50",
     variants[variant],
     sizes[size],

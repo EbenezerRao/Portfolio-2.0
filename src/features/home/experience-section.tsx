@@ -13,11 +13,11 @@ export function ExperienceSection() {
       description="Roles, technical ownership, and environments where I have shipped and maintained software."
     >
       <Reveal>
-        <ol className="flex flex-col divide-y-2 divide-line-subtle border-y-2 border-line">
+        <ol className="flex flex-col divide-y divide-line-subtle border-y border-line-subtle">
           {experience.map((item) => (
             <li
               key={item.id}
-              className="grid gap-6 py-8 md:grid-cols-12 md:gap-8 sm:py-10"
+              className="grid gap-6 rounded-sm px-2 py-8 transition-colors duration-200 hover:bg-surface/60 md:grid-cols-12 md:gap-8 sm:px-4 sm:py-10"
             >
               <div className="flex flex-col gap-1.5 md:col-span-4">
                 <Label tone="accent">{item.period}</Label>

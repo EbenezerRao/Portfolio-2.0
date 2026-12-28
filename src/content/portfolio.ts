@@ -57,6 +57,11 @@ export const projects: readonly Project[] = [
       "Async FastAPI REST backend with JWT authentication and org-level role management.",
       "Cross-platform React Native + Expo mobile app built for distributed team collaboration.",
     ],
+    schemaPreview: `users (id, email, full_name, role, created_at)
+  └── 1:N ──▶ tasks (id, user_id, title, status, priority, due_date)
+                └── 1:N ──▶ comments (id, task_id, author_id, body)
+orgs  (id, name, plan, member_cap, created_at) ── 1:N ──▶ memberships
+// Normalized to 3NF · PostgreSQL · Alembic migrations · Row-Level Security`,
     links: {
       repo: "https://github.com/EbenezerRao/KaryaSetu",
     },

@@ -60,6 +60,8 @@ export interface Project {
   stack: readonly string[];
   /** Concrete engineering highlights (no fabricated metrics). */
   highlights: readonly string[];
+  /** Optional ASCII architecture / ERD snippet shown in the expandable view. */
+  schemaPreview?: string;
   links?: {
     live?: string;
     repo?: string;

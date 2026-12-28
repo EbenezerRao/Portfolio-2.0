@@ -13,11 +13,11 @@ export function CapabilitiesSection() {
       description="Core technologies and engineering practices I rely on across frontend architecture, backend services, and delivery."
     >
       <Reveal>
-        <div className="grid border-2 border-line bg-surface md:grid-cols-3 md:divide-x-2 md:divide-line">
+        <div className="grid overflow-hidden rounded-md border border-line-subtle bg-surface md:grid-cols-3 md:divide-x md:divide-line-subtle">
           {capabilities.map((group, idx) => (
             <article
               key={group.id}
-              className="flex flex-col justify-between gap-8 border-b-2 border-line p-6 last:border-b-0 md:border-b-0 sm:p-8"
+              className="flex flex-col justify-between gap-8 border-b border-line-subtle p-6 transition-colors duration-200 hover:bg-surface-sunken/50 last:border-b-0 md:border-b-0 sm:p-8"
             >
               <div className="flex flex-col gap-4">
                 <Label tone="accent">0{idx + 1}</Label>

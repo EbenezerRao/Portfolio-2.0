@@ -2,6 +2,7 @@ import Link from "next/link";
 
 import { Container } from "@/components/layout/container";
 import { MobileNav } from "@/components/layout/mobile-nav";
+import { NavLinks } from "@/components/layout/nav-links";
 import { ButtonLink } from "@/components/ui/button";
 import { primaryNav } from "@/config/navigation";
 import { siteConfig } from "@/config/site";
@@ -9,11 +10,12 @@ import { siteConfig } from "@/config/site";
 /**
  * Sticky editorial site header.
  *
- * Server Component — interactive mobile toggle is isolated in `MobileNav`.
+ * Server Component — scroll-spy (`NavLinks`) and drawer (`MobileNav`) are
+ * isolated Client Components.
  */
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-40 border-b-2 border-line bg-background">
+    <header className="sticky top-0 z-40 border-b border-line-subtle bg-background/90 backdrop-blur-sm">
       <Container className="relative flex h-16 items-center justify-between gap-6 sm:h-20">
         <Link
           href="/"
@@ -21,7 +23,7 @@ export function SiteHeader() {
         >
           <span
             aria-hidden="true"
-            className="grid size-9 place-items-center border-2 border-line bg-foreground font-mono text-label font-semibold text-background transition-colors duration-200 ease-out-expo group-hover:bg-accent group-hover:text-accent-foreground"
+            className="grid size-9 place-items-center rounded-sm border-[1.5px] border-line bg-foreground font-mono text-label font-semibold text-background transition-colors duration-200 ease-out-expo group-hover:bg-accent group-hover:text-accent-foreground"
           >
             ER
           </span>
@@ -35,20 +37,7 @@ export function SiteHeader() {
           </span>
         </Link>
 
-        <nav aria-label="Primary navigation" className="hidden md:block">
-          <ul className="flex items-center gap-8">
-            {primaryNav.map((item) => (
-              <li key={item.href}>
-                <Link
-                  href={item.href}
-                  className="font-mono text-label uppercase text-muted transition-colors duration-150 hover:text-foreground"
-                >
-                  {item.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
+        <NavLinks items={primaryNav} />
 
         <div className="flex items-center gap-3">
           <ButtonLink

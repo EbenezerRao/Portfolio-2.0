@@ -38,10 +38,10 @@ const rowSpans = {
 } as const;
 
 const tones = {
-  surface: "bg-surface text-foreground",
-  sunken: "bg-surface-sunken text-foreground",
-  accent: "bg-accent text-accent-foreground",
-  inverse: "bg-foreground text-background",
+  surface: "border-line-subtle bg-surface text-foreground",
+  sunken: "border-line-subtle bg-surface-sunken text-foreground",
+  accent: "border-line bg-accent text-accent-foreground",
+  inverse: "border-line bg-foreground text-background",
 } as const;
 
 export type BentoTone = keyof typeof tones;
@@ -54,7 +54,7 @@ type TileStyleOptions = {
 
 function tileStyles({ tone = "surface", colSpan = 1, rowSpan = 1 }: TileStyleOptions) {
   return cn(
-    "flex flex-col justify-between gap-6 border-2 border-line p-5 sm:p-6",
+    "flex flex-col justify-between gap-6 rounded-md border p-5 sm:p-6",
     tones[tone],
     colSpans[colSpan],
     rowSpans[rowSpan],
@@ -81,7 +81,7 @@ export function BentoTile({
     <div
       className={cn(
         tileStyles({ tone, colSpan, rowSpan }),
-        elevated && "shadow-hard",
+        elevated && "border-[1.5px] border-line shadow-hard",
         className,
       )}
       {...props}
@@ -114,8 +114,8 @@ export function BentoLinkTile({
     <Link
       className={cn(
         tileStyles({ tone, colSpan, rowSpan }),
-        "group shadow-hard-sm transition-[translate,box-shadow] duration-200 ease-out-expo",
-        "hover:translate-0.5 hover:shadow-none active:translate-[0.1875rem] active:shadow-none",
+        "group border-[1.5px] border-line shadow-hard-sm transition-[translate,box-shadow,border-color] duration-200 ease-out-expo",
+        "hover:-translate-y-0.5 hover:shadow-hard active:translate-0.5 active:shadow-none",
         className,
       )}
       {...(external && { target: "_blank", rel: "noopener noreferrer" })}

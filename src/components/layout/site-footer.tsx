@@ -15,7 +15,7 @@ import { profile } from "@/content/portfolio";
  */
 export function SiteFooter() {
   return (
-    <footer className="mt-auto border-t-2 border-line bg-surface-sunken">
+    <footer className="mt-auto border-t border-line-subtle bg-surface-sunken">
       <Container className="flex flex-col gap-12 py-12 sm:py-16">
         <div className="grid gap-10 md:grid-cols-12">
           <div className="flex flex-col gap-3 md:col-span-6">

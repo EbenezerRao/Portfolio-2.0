@@ -6,6 +6,7 @@ import { ButtonLink } from "@/components/ui/button";
 import { Reveal } from "@/components/ui/reveal";
 import { Heading, Label, Text } from "@/components/ui/typography";
 import { profile, projects } from "@/content/portfolio";
+import { ProjectDetailsToggle } from "@/features/home/project-details-toggle";
 import type { ProjectStatus } from "@/types/portfolio";
 
 const statusLabels: Record<ProjectStatus, string> = {
@@ -60,6 +61,16 @@ export function WorkSection() {
                     </li>
                   ))}
                 </ul>
+
+                <ProjectDetailsToggle
+                  label={
+                    flagship.schemaPreview
+                      ? "Inspect ERD & architecture"
+                      : "Project details"
+                  }
+                  description={flagship.description}
+                  schemaPreview={flagship.schemaPreview}
+                />
               </div>
 
               <div className="flex flex-col gap-4 border-t border-line-subtle pt-5">
@@ -107,6 +118,7 @@ export function WorkSection() {
               key={project.slug}
               tone={idx % 2 === 0 ? "sunken" : "surface"}
               colSpan={2}
+              className="transition-[border-color,box-shadow] duration-200 hover:border-line"
             >
               <div className="flex flex-col gap-3">
                 <div className="flex items-center justify-between gap-4">
@@ -119,6 +131,13 @@ export function WorkSection() {
                 <Text size="sm" tone="muted">
                   {project.tagline}
                 </Text>
+                <div className="pt-1">
+                  <ProjectDetailsToggle
+                    label="Architecture & details"
+                    description={project.description}
+                    highlights={project.highlights}
+                  />
+                </div>
               </div>
 
               <div className="flex flex-wrap items-center justify-between gap-4 border-t border-line-subtle pt-4">

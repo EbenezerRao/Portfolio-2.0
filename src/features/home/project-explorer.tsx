@@ -1,8 +1,9 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { ArrowUpRight, Database, Expand, X } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Database, Expand, X } from "lucide-react";
 
 import { BentoGrid, BentoLinkTile } from "@/components/ui/bento";
 import { ButtonLink } from "@/components/ui/button";
@@ -213,6 +214,13 @@ export function ProjectExplorer({
                   </button>
 
                   <div className="flex items-center gap-4">
+                    <Link
+                      href={`/projects/${project.slug}`}
+                      className="inline-flex items-center gap-1 font-mono text-label uppercase text-foreground transition-colors hover:text-accent"
+                    >
+                      <span>Case Study</span>
+                      <ArrowRight aria-hidden="true" className="size-3.5" />
+                    </Link>
                     {project.links?.live && (
                       <a
                         href={project.links.live}
@@ -370,27 +378,37 @@ export function ProjectExplorer({
                 </div>
               </div>
 
-              <div className="flex flex-wrap items-center justify-end gap-3 border-t border-line-subtle bg-surface-sunken px-6 py-4">
-                {selectedProject.links?.live && (
-                  <ButtonLink
-                    href={selectedProject.links.live}
-                    external
-                    size="sm"
-                    variant="accent"
-                  >
-                    Live Demo
-                  </ButtonLink>
-                )}
-                {selectedProject.links?.repo && (
-                  <ButtonLink
-                    href={selectedProject.links.repo}
-                    external
-                    size="sm"
-                    variant="primary"
-                  >
-                    View Source
-                  </ButtonLink>
-                )}
+              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line-subtle bg-surface-sunken px-6 py-4">
+                <ButtonLink
+                  href={`/projects/${selectedProject.slug}`}
+                  size="sm"
+                  variant="secondary"
+                >
+                  Full Case Study
+                  <ArrowRight aria-hidden="true" className="size-3.5" />
+                </ButtonLink>
+                <div className="flex flex-wrap gap-3">
+                  {selectedProject.links?.live && (
+                    <ButtonLink
+                      href={selectedProject.links.live}
+                      external
+                      size="sm"
+                      variant="accent"
+                    >
+                      Live Demo
+                    </ButtonLink>
+                  )}
+                  {selectedProject.links?.repo && (
+                    <ButtonLink
+                      href={selectedProject.links.repo}
+                      external
+                      size="sm"
+                      variant="primary"
+                    >
+                      View Source
+                    </ButtonLink>
+                  )}
+                </div>
               </div>
             </motion.div>
           </motion.div>

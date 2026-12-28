@@ -7,7 +7,7 @@ export function CapabilitiesSection() {
   return (
     <Section
       id="capabilities"
-      index="02"
+      index="03"
       label="Capabilities"
       title="How I build"
       description="Explore each engineering layer or click any skill to see where it is applied."

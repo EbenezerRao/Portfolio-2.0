@@ -44,8 +44,17 @@ export interface ProjectLink {
   href: string;
 }
 
+export interface ProjectCaseStudy {
+  problem: string;
+  approach: string;
+  architecture: string;
+  technologyChoices: readonly string[];
+  tradeoffs: readonly string[];
+  results: readonly string[];
+}
+
 export interface Project {
-  /** URL-safe identifier used for `/projects/[slug]` in later milestones. */
+  /** URL-safe identifier used for `/projects/[slug]`. */
   slug: string;
   title: string;
   /** One-line problem/outcome summary. */
@@ -62,16 +71,21 @@ export interface Project {
   highlights: readonly string[];
   /** Optional ASCII architecture / ERD snippet shown in the expandable view. */
   schemaPreview?: string;
+  /** Structured engineering case study rendered at `/projects/[slug]`. */
+  caseStudy?: ProjectCaseStudy;
   links?: {
     live?: string;
     repo?: string;
   };
 }
 
+export type JourneyCategory = "Community" | "Open Source" | "Milestones";
+
 export interface ExperienceItem {
   id: string;
   role: string;
   organization: string;
+  category: JourneyCategory;
   /** Human-readable range, e.g. "2024 — Present". */
   period: string;
   location?: string;

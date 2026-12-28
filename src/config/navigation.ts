@@ -6,8 +6,9 @@ import type { NavItem } from "@/types/portfolio";
  */
 export const primaryNav: readonly NavItem[] = [
   { label: "Work", href: "/#work" },
-  { label: "Skills", href: "/#capabilities" },
-  { label: "Experience", href: "/#experience" },
+  { label: "Writing", href: "/#writing" },
+  { label: "Lab", href: "/#lab" },
+  { label: "Journey", href: "/#experience" },
   { label: "Contact", href: "/#contact" },
   { label: "Arcade", href: "/play" },
 ];

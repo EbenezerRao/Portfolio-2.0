@@ -10,7 +10,7 @@ export function ContactSection() {
   return (
     <Section
       id="contact"
-      index="04"
+      index="06"
       label="Contact"
       title="Let’s build something"
     >

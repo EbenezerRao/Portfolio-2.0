@@ -66,7 +66,10 @@ export function NavLinks({ items }: NavLinksProps) {
       <ul className="flex items-center gap-7">
         {items.map((item) => {
           const anchorId = getAnchorId(item.href);
-          const isRouteActive = !anchorId && pathname === item.href;
+          const isRouteActive =
+            (!anchorId && pathname === item.href) ||
+            (anchorId === "writing" && pathname.startsWith("/writing")) ||
+            (anchorId === "work" && pathname.startsWith("/projects"));
           const isAnchorActive =
             pathname === "/" && Boolean(anchorId) && activeId === anchorId;
           const isActive = isRouteActive || isAnchorActive;

@@ -7,10 +7,10 @@ export function ExperienceSection() {
   return (
     <Section
       id="experience"
-      index="03"
-      label="Leadership & Community"
-      title="Track record"
-      description="Select a role to inspect community initiatives, engineering workshops, and open-source leadership."
+      index="05"
+      label="My Journey"
+      title="Community, open source & milestones"
+      description="Filter by focus area and select any milestone to explore leadership roles, workshops, and engineering growth."
     >
       <Reveal>
         <ExperienceTimeline items={experience} />

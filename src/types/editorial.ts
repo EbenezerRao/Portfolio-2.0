@@ -56,3 +56,47 @@ export interface LabItem {
   tags: readonly string[];
   isSample?: boolean;
 }
+
+export type LabProjectCategory =
+  | "AI / Machine Learning"
+  | "Web Applications"
+  | "Full-Stack Development"
+  | "Database Engineering";
+
+export interface LabProjectScreenshot {
+  src: string;
+  alt: string;
+  caption: string;
+}
+
+export interface LabProject {
+  id: string;
+  slug: string;
+  title: string;
+  description: string;
+  /** Primary display category label. */
+  category: string;
+  /** Filterable categories (a project may belong to more than one). */
+  categories: readonly LabProjectCategory[];
+  /** Prioritized technologies shown on the card (full list in detail view). */
+  technologies: readonly string[];
+  githubUrl: string;
+  /** Only set when a verified deployed live URL exists. */
+  liveUrl?: string;
+  isPrivateRepo?: boolean;
+  coverImage: string;
+  coverAlt: string;
+  screenshots?: readonly LabProjectScreenshot[];
+  status?: string;
+  featured?: boolean;
+  overview: string;
+  features: readonly string[];
+  engineeringDetails: readonly string[];
+  /** Only populated when explicitly documented in repository evidence. */
+  limitationsOrNotes?: readonly string[];
+  /** Optional authentic SQL/code excerpt directly from the repository. */
+  codePreview?: {
+    label: string;
+    code: string;
+  };
+}

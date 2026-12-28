@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <rect width="800" height="500" fill="#f2efe9"/>
+  <path d="M0 100H800M0 200H800M0 300H800M0 400H800M160 0V500M320 0V500M480 0V500M640 0V500" stroke="#e3ded5" stroke-width="1"/>
+  <text x="56" y="64" fill="#e4572e" font-family="monospace" font-size="13" letter-spacing="2">POSTGRESQL · RELATIONAL SCHEMA &amp; ANALYTICS</text>
+  <text x="56" y="102" fill="#1b1a18" font-family="Georgia, serif" font-size="32">DevMart SQL Database</text>
+
+  <!-- customers table -->
+  <rect x="56" y="142" width="196" height="196" rx="6" fill="#ffffff" stroke="#1b1a18" stroke-width="2"/>
+  <rect x="56" y="142" width="196" height="38" rx="6" fill="#1b1a18"/>
+  <text x="74" y="166" fill="#f2efe9" font-family="monospace" font-size="13" font-weight="bold">customers</text>
+  <text x="74" y="204" fill="#e4572e" font-family="monospace" font-size="12">PK  customer_id</text>
+  <text x="74" y="230" fill="#1b1a18" font-family="monospace" font-size="12">    customer_name</text>
+  <text x="74" y="256" fill="#1b1a18" font-family="monospace" font-size="12">    country</text>
+  <text x="74" y="282" fill="#6b665e" font-family="monospace" font-size="12">    join_date</text>
+
+  <!-- orders table -->
+  <rect x="302" y="142" width="196" height="196" rx="6" fill="#ffffff" stroke="#1b1a18" stroke-width="2"/>
+  <rect x="302" y="142" width="196" height="38" rx="6" fill="#e4572e"/>
+  <text x="320" y="166" fill="#1b1a18" font-family="monospace" font-size="13" font-weight="bold">orders</text>
+  <text x="320" y="204" fill="#e4572e" font-family="monospace" font-size="12">PK  order_id</text>
+  <text x="320" y="230" fill="#1b1a18" font-family="monospace" font-size="12">FK  customer_id</text>
+  <text x="320" y="256" fill="#1b1a18" font-family="monospace" font-size="12">    order_date</text>
+  <text x="320" y="282" fill="#6b665e" font-family="monospace" font-size="12">    status</text>
+
+  <!-- order_items table -->
+  <rect x="548" y="142" width="196" height="196" rx="6" fill="#ffffff" stroke="#1b1a18" stroke-width="2"/>
+  <rect x="548" y="142" width="196" height="38" rx="6" fill="#1b1a18"/>
+  <text x="566" y="166" fill="#f2efe9" font-family="monospace" font-size="13" font-weight="bold">order_items</text>
+  <text x="566" y="204" fill="#e4572e" font-family="monospace" font-size="12">PK  item_id</text>
+  <text x="566" y="230" fill="#1b1a18" font-family="monospace" font-size="12">FK  order_id</text>
+  <text x="566" y="256" fill="#1b1a18" font-family="monospace" font-size="12">    product_name</text>
+  <text x="566" y="282" fill="#6b665e" font-family="monospace" font-size="12">    price</text>
+  <text x="566" y="308" fill="#e4572e" font-family="monospace" font-size="11">IDX idx_product_name</text>
+
+  <!-- Relationship lines -->
+  <path d="M252 225H302M498 225H548" stroke="#e4572e" stroke-width="2.5"/>
+  <text x="266" y="216" fill="#1b1a18" font-family="monospace" font-size="11">1:N</text>
+  <text x="512" y="216" fill="#1b1a18" font-family="monospace" font-size="11">1:N</text>
+
+  <!-- SQL footer bar -->
+  <rect x="56" y="376" width="688" height="68" rx="6" fill="#1b1a18"/>
+  <text x="76" y="406" fill="#e4572e" font-family="monospace" font-size="12">SELECT</text>
+  <text x="132" y="406" fill="#f2efe9" font-family="monospace" font-size="12">customer_id, RANK() OVER (PARTITION BY order_id ORDER BY price DESC)</text>
+  <text x="76" y="428" fill="#a8a298" font-family="monospace" font-size="11">-- CTEs · Window Functions · INNER/LEFT JOIN · CASE · Indexing</text>
+</svg>

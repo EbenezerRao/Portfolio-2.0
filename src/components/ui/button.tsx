@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { ButtonHTMLAttributes, ComponentProps } from "react";
+import type { ComponentProps } from "react";
 import { ArrowUpRight } from "lucide-react";
 
 import { cn } from "@/lib/cn";
@@ -45,7 +45,7 @@ export function buttonStyles({
 
 /* ---- Button (actions) ---------------------------------------------------- */
 
-type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & ButtonStyleOptions;
+type ButtonProps = ComponentProps<"button"> & ButtonStyleOptions;
 
 /** Use for in-page actions. For navigation, use `ButtonLink`. */
 export function Button({

@@ -66,22 +66,27 @@ export function NavLinks({ items }: NavLinksProps) {
       <ul className="flex items-center gap-7">
         {items.map((item) => {
           const anchorId = getAnchorId(item.href);
-          const isActive =
+          const isRouteActive = !anchorId && pathname === item.href;
+          const isAnchorActive =
             pathname === "/" && Boolean(anchorId) && activeId === anchorId;
+          const isActive = isRouteActive || isAnchorActive;
 
           return (
             <li key={item.href}>
               <Link
                 href={item.href}
-                aria-current={isActive ? "location" : undefined}
+                aria-current={
+                  isRouteActive ? "page" : isAnchorActive ? "location" : undefined
+                }
                 onClick={() => {
                   if (anchorId) setActiveId(anchorId);
                 }}
                 className={cn(
                   "relative py-1 font-mono text-label uppercase transition-colors duration-150",
+                  item.href === "/play" && !isActive && "text-accent hover:text-foreground",
                   isActive
                     ? "text-foreground"
-                    : "text-muted hover:text-foreground",
+                    : item.href !== "/play" && "text-muted hover:text-foreground",
                 )}
               >
                 {item.label}

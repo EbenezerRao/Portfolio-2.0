@@ -32,6 +32,8 @@ export const labProjects: readonly LabProject[] = [
       "Computer Vision",
     ],
     githubUrl: "https://github.com/EbenezerRao/Fruit-and-Vegetable-Scanner",
+    liveUrl:
+      "https://fruit-and-vegetable-scanner-efshfpbgr5ieskzcu4pu5a.streamlit.app/",
     coverImage: "/images/lab/fvs-gradcam.png",
     coverAlt:
       "Fruit & Vegetable Scanner displaying a rotten prediction with Grad-CAM heatmap overlay",

@@ -174,15 +174,19 @@ export function EngineeringLabSection() {
                           className="object-cover transition-transform duration-500 ease-out-expo group-hover:scale-[1.03]"
                         />
                         <div className="absolute left-3 top-3 flex flex-wrap items-center gap-2">
-                          <span className="rounded-sm border border-line bg-background/95 px-2.5 py-1 font-mono text-[0.6875rem] uppercase tracking-[0.06em] text-foreground">
+                          <span className="rounded-sm border border-line bg-background/95 px-2.5 py-1 font-mono text-[0.6875rem] uppercase tracking-[0.06em] text-foreground backdrop-blur-xs">
                             {project.category}
                           </span>
                           {project.status && (
-                            <span className="rounded-sm bg-foreground/90 px-2 py-1 font-mono text-[0.625rem] uppercase tracking-[0.06em] text-background">
+                            <span className="rounded-sm border border-line bg-foreground/90 px-2 py-1 font-mono text-[0.625rem] uppercase tracking-[0.06em] text-background backdrop-blur-xs">
                               {project.status}
                             </span>
                           )}
                         </div>
+                        <span
+                          aria-hidden="true"
+                          className="pointer-events-none absolute inset-0 ring-1 ring-inset ring-line-subtle/60"
+                        />
                       </button>
 
                       {/* Card body */}
@@ -286,6 +290,21 @@ export function EngineeringLabSection() {
                 })}
               </AnimatePresence>
             </div>
+
+            {visibleProjects.length === 0 && (
+              <div className="flex flex-col items-center justify-center gap-3 rounded-md border border-line-subtle bg-surface-sunken p-8 text-center">
+                <Text size="sm" tone="muted">
+                  No projects match this category yet.
+                </Text>
+                <button
+                  type="button"
+                  onClick={() => setActiveCategory("All")}
+                  className="rounded-sm border border-line bg-surface px-3 py-1.5 font-mono text-label uppercase text-foreground transition-colors hover:text-accent"
+                >
+                  Show all projects
+                </button>
+              </div>
+            )}
           </div>
 
           {/* ================= AREA B: TECHNICAL EXPLORATIONS (PRESERVED) ================= */}
@@ -391,6 +410,21 @@ export function EngineeringLabSection() {
                 ))}
               </AnimatePresence>
             </div>
+
+            {visibleProjects.length === 0 && (
+              <div className="flex flex-col items-center justify-center gap-3 rounded-md border border-line-subtle bg-surface-sunken p-8 text-center">
+                <Text size="sm" tone="muted">
+                  No projects match this category yet.
+                </Text>
+                <button
+                  type="button"
+                  onClick={() => setActiveCategory("All")}
+                  className="rounded-sm border border-line bg-surface px-3 py-1.5 font-mono text-label uppercase text-foreground transition-colors hover:text-accent"
+                >
+                  Show all projects
+                </button>
+              </div>
+            )}
           </div>
         </div>
       </Reveal>

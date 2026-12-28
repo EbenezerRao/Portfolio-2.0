@@ -294,7 +294,7 @@ export function ProjectExplorer({
             exit={prefersReducedMotion ? undefined : { opacity: 0 }}
             transition={{ duration: 0.18 }}
             onClick={() => setSelectedSlug(null)}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-foreground/45 p-4 backdrop-blur-[2px]"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-backdrop p-4 backdrop-blur-[2px]"
           >
             <motion.div
               initial={prefersReducedMotion ? false : { opacity: 0, y: 16, scale: 0.98 }}

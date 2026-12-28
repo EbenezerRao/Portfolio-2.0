@@ -22,6 +22,7 @@
   --line: oklch(24% 0.006 85); /* refined structural border */
   --line-subtle: oklch(86% 0.01 85); /* hairline dividers */
   --shadow-color: oklch(24% 0.006 85 / 0.85);
+  --backdrop: oklch(14% 0.005 85 / 0.48); /* modal scrim */
   --accent: oklch(64% 0.21 38); /* signal orange — use sparingly */
   --accent-foreground: oklch(17% 0.005 85); /* text on accent */
   --focus: oklch(64% 0.21 38);
@@ -29,10 +30,32 @@
   --danger: oklch(55% 0.2 25); /* feedback: incorrect */
 }
 
-/* ---- Dark palette: follows the OS preference for now. A user-controlled
-   theme toggle is a later milestone and will hook into this same layer. ---- */
+/* ---- Dark palette: follows OS preference unless overridden via data-theme --- */
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --background: oklch(15.5% 0.005 85);
+  --foreground: oklch(94% 0.008 85);
+  --muted: oklch(70% 0.01 85);
+  --surface: oklch(19.5% 0.006 85);
+  --surface-sunken: oklch(12.5% 0.005 85);
+  --line: oklch(78% 0.008 85);
+  --line-subtle: oklch(28% 0.008 85);
+  --shadow-color: oklch(0% 0 0 / 0.75);
+  --backdrop: oklch(5% 0.005 85 / 0.72);
+  --accent: oklch(70% 0.19 40);
+  --accent-foreground: oklch(15.5% 0.005 85);
+  --focus: oklch(70% 0.19 40);
+  --success: oklch(74% 0.15 155);
+  --danger: oklch(70% 0.18 25);
+}
+
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
     --background: oklch(15.5% 0.005 85);
     --foreground: oklch(94% 0.008 85);
     --muted: oklch(70% 0.01 85);
@@ -41,6 +64,7 @@
     --line: oklch(78% 0.008 85);
     --line-subtle: oklch(28% 0.008 85);
     --shadow-color: oklch(0% 0 0 / 0.75);
+    --backdrop: oklch(5% 0.005 85 / 0.72);
     --accent: oklch(70% 0.19 40);
     --accent-foreground: oklch(15.5% 0.005 85);
     --focus: oklch(70% 0.19 40);
@@ -59,6 +83,7 @@
   --color-surface-sunken: var(--surface-sunken);
   --color-line: var(--line);
   --color-line-subtle: var(--line-subtle);
+  --color-backdrop: var(--backdrop);
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
   --color-focus: var(--focus);
@@ -128,7 +153,7 @@
   }
 
   body {
-    @apply bg-background font-sans text-base text-foreground antialiased;
+    @apply bg-background font-sans text-base text-foreground antialiased transition-colors duration-200;
   }
 
   ::selection {

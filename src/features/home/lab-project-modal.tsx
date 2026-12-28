@@ -43,7 +43,7 @@ export function LabProjectModal({ project, onClose }: LabProjectModalProps) {
           exit={prefersReducedMotion ? undefined : { opacity: 0 }}
           transition={{ duration: 0.18 }}
           onClick={onClose}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-foreground/50 p-4 backdrop-blur-[2px]"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-backdrop p-4 backdrop-blur-[2px]"
         >
           <motion.div
             key={project.id}
@@ -98,13 +98,13 @@ export function LabProjectModal({ project, onClose }: LabProjectModalProps) {
                   <Label tone="default">
                     Visual Gallery ({activeShotIdx + 1} / {screenshots.length})
                   </Label>
-                  <div className="relative aspect-[16/9] w-full overflow-hidden rounded-md border border-line-subtle bg-surface-sunken">
+                  <div className="relative aspect-[16/9] w-full overflow-hidden rounded-md border border-line-subtle bg-surface-sunken ring-1 ring-inset ring-line-subtle/60">
                     <Image
                       src={activeShot.src}
                       alt={activeShot.alt}
                       fill
                       sizes="(max-width: 768px) 100vw, 720px"
-                      className="object-contain bg-surface-sunken"
+                      className="bg-surface-sunken object-contain"
                     />
                   </div>
                   <p className="font-mono text-xs text-muted">

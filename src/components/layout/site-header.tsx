@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Container } from "@/components/layout/container";
 import { MobileNav } from "@/components/layout/mobile-nav";
 import { NavLinks } from "@/components/layout/nav-links";
+import { ThemeToggle } from "@/components/layout/theme-toggle";
 import { ButtonLink } from "@/components/ui/button";
 import { primaryNav } from "@/config/navigation";
 import { siteConfig } from "@/config/site";
@@ -40,6 +41,7 @@ export function SiteHeader() {
         <NavLinks items={primaryNav} />
 
         <div className="flex items-center gap-3">
+          <ThemeToggle />
           <ButtonLink
             href="/#contact"
             variant="accent"

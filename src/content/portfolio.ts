@@ -21,7 +21,7 @@ export const profile: Profile = {
     label: "Open to full-time roles & freelance projects",
     available: true,
   },
-  email: "ebenezerrao3@gmail.com",
+  email: "work.ebenezerrao@gmail.com",
   socials: [
     {
       label: "GitHub",

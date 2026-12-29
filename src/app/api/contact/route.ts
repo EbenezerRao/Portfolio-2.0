@@ -53,9 +53,19 @@ export async function POST(request: Request) {
 
   const { valid, data, errors } = validateContactPayload(body);
 
-  // Silent success for bot honeypot traps without sending email
+  // Never return a fake 200 OK when the honeypot triggers — reject explicitly
+  // so no real visitor can ever see a false success banner.
   if (data.honeypotTriggered) {
-    return NextResponse.json({ ok: true }, { status: 200 });
+    console.warn("[/api/contact] Rejected submission: honeypot field populated.");
+    return NextResponse.json(
+      {
+        ok: false,
+        code: "SPAM_REJECTED",
+        error:
+          "We couldn't send your message. Please try again or use the detailed email option.",
+      },
+      { status: 400 },
+    );
   }
 
   if (!valid) {
@@ -74,28 +84,32 @@ export async function POST(request: Request) {
     return NextResponse.json(
       {
         ok: false,
+        code: "RATE_LIMITED",
         error:
-          "Too many messages sent recently. Please wait a few minutes or use Compose a Detailed Email.",
+          "Too many messages sent recently. Please wait a few minutes or use the detailed email option.",
       },
       { status: 429, headers: { "Retry-After": "600" } },
     );
   }
 
-  const apiKey = process.env.RESEND_API_KEY;
+  const apiKey = process.env.RESEND_API_KEY?.trim();
   if (!apiKey) {
+    console.error(
+      "[/api/contact] Email delivery unavailable: RESEND_API_KEY is not configured.",
+    );
     return NextResponse.json(
       {
         ok: false,
         code: "EMAIL_PROVIDER_UNCONFIGURED",
         error:
-          "Direct email delivery is not configured on this server yet (missing RESEND_API_KEY). Please use Compose a Detailed Email or Copy email instead.",
+          "We couldn't send your message. Please try again or use the detailed email option.",
       },
       { status: 503 },
     );
   }
 
-  const toEmail = process.env.CONTACT_TO_EMAIL || DEFAULT_RECIPIENT;
-  const fromEmail = process.env.CONTACT_FROM_EMAIL || DEFAULT_FROM;
+  const toEmail = process.env.CONTACT_TO_EMAIL?.trim() || DEFAULT_RECIPIENT;
+  const fromEmail = process.env.CONTACT_FROM_EMAIL?.trim() || DEFAULT_FROM;
 
   const textBody = [
     `New message from Portfolio 2.0`,
@@ -137,25 +151,50 @@ export async function POST(request: Request) {
       }),
     });
 
-    if (!resendResponse.ok) {
+    const rawResult = (await resendResponse.json().catch(() => ({}))) as {
+      id?: string;
+      message?: string;
+      name?: string;
+    };
+
+    if (!resendResponse.ok || !rawResult.id) {
+      console.error("[/api/contact] Resend rejected email:", {
+        status: resendResponse.status,
+        errorName: rawResult.name ?? "unknown",
+        errorMessage: rawResult.message ?? "no message ID returned",
+      });
       return NextResponse.json(
         {
           ok: false,
+          code: "PROVIDER_REJECTED",
           error:
-            "Could not deliver your message right now. Please try again or use Compose a Detailed Email.",
+            "We couldn't send your message. Please try again or use the detailed email option.",
         },
         { status: 502 },
       );
     }
 
-    const result = (await resendResponse.json()) as { id?: string };
-    return NextResponse.json({ ok: true, id: result.id ?? null }, { status: 200 });
-  } catch {
+    console.info("[/api/contact] Email accepted by Resend:", {
+      messageId: rawResult.id,
+      to: toEmail,
+    });
+
+    return NextResponse.json(
+      {
+        ok: true,
+        accepted: true,
+        messageId: rawResult.id,
+      },
+      { status: 200 },
+    );
+  } catch (err) {
+    console.error("[/api/contact] Network error calling Resend:", err);
     return NextResponse.json(
       {
         ok: false,
+        code: "PROVIDER_NETWORK_ERROR",
         error:
-          "Network error while contacting the email service. Please try again or use Compose a Detailed Email.",
+          "We couldn't send your message. Please try again or use the detailed email option.",
       },
       { status: 502 },
     );

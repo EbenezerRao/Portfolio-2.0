@@ -8,8 +8,8 @@ export interface ContactPayload {
   email: string;
   subject?: string;
   message: string;
-  /** Honeypot anti-spam field — must remain empty for real visitors. */
-  website?: string;
+  /** Non-autofillable honeypot anti-spam field — must remain empty. */
+  hp_ref_token?: string;
 }
 
 export type ContactFieldErrors = Partial<
@@ -34,7 +34,8 @@ export function validateContactPayload(input: Partial<ContactPayload>): {
   const rawSubject =
     typeof input.subject === "string" ? input.subject.trim() : "";
   const message = typeof input.message === "string" ? input.message.trim() : "";
-  const website = typeof input.website === "string" ? input.website.trim() : "";
+  const hpToken =
+    typeof input.hp_ref_token === "string" ? input.hp_ref_token.trim() : "";
 
   const errors: ContactFieldErrors = {};
 
@@ -69,7 +70,7 @@ export function validateContactPayload(input: Partial<ContactPayload>): {
       email,
       subject,
       message,
-      honeypotTriggered: website.length > 0,
+      honeypotTriggered: hpToken.length > 0,
     },
     errors,
   };

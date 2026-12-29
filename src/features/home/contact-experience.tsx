@@ -36,7 +36,7 @@ export function ContactExperience({
   const [email, setEmail] = useState("");
   const [subject, setSubject] = useState("");
   const [message, setMessage] = useState("");
-  const [website, setWebsite] = useState(""); // honeypot
+  const [hpRefToken, setHpRefToken] = useState(""); // non-autofillable honeypot
 
   const [fieldErrors, setFieldErrors] = useState<ContactFieldErrors>({});
   const [submitState, setSubmitState] = useState<SubmitState>("idle");
@@ -56,7 +56,7 @@ export function ContactExperience({
       email,
       subject,
       message,
-      website,
+      hp_ref_token: hpRefToken,
     });
 
     if (!validation.valid) {
@@ -79,41 +79,50 @@ export function ContactExperience({
           email: validation.data.email,
           subject: subject.trim(),
           message: validation.data.message,
-          website,
+          hp_ref_token: hpRefToken,
         }),
       });
 
       const result = (await response.json()) as {
         ok?: boolean;
+        accepted?: boolean;
+        messageId?: string;
         error?: string;
         fieldErrors?: ContactFieldErrors;
       };
 
-      if (!response.ok || !result.ok) {
+      const providerAccepted =
+        response.ok &&
+        result.ok === true &&
+        result.accepted === true &&
+        typeof result.messageId === "string" &&
+        result.messageId.length > 0;
+
+      if (!providerAccepted) {
         if (result.fieldErrors) setFieldErrors(result.fieldErrors);
         setSubmitState("error");
         setFeedbackMessage(
           result.error ??
-            "Something went wrong while sending your message. Please try again or use Compose a Detailed Email.",
+            "We couldn't send your message. Please try again or use the detailed email option.",
         );
         return;
       }
 
-      // Clear form ONLY after confirmed delivery from the server
+      // Clear form ONLY after confirmed provider acceptance with a message ID
       setName("");
       setEmail("");
       setSubject("");
       setMessage("");
-      setWebsite("");
+      setHpRefToken("");
       setFieldErrors({});
       setSubmitState("success");
       setFeedbackMessage(
-        "Message delivered directly to Ebenezer's inbox. Thank you for reaching out!",
+        "Your message has been submitted successfully. I'll get back to you soon.",
       );
     } catch {
       setSubmitState("error");
       setFeedbackMessage(
-        "Network error while sending your message. Please try again or use Compose a Detailed Email.",
+        "We couldn't send your message. Please try again or use the detailed email option.",
       );
     }
   }
@@ -140,17 +149,19 @@ export function ContactExperience({
         </div>
 
         <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-4">
-          {/* Honeypot field hidden from real users */}
+          {/* Non-autofillable honeypot field hidden from real users */}
           <div className="sr-only" aria-hidden="true">
-            <label htmlFor="contact-website">Website</label>
+            <label htmlFor="contact-hp-ref">Leave this field empty</label>
             <input
-              id="contact-website"
-              name="website"
+              id="contact-hp-ref"
+              name="hp_ref_token"
               type="text"
               tabIndex={-1}
-              autoComplete="off"
-              value={website}
-              onChange={(e) => setWebsite(e.target.value)}
+              autoComplete="new-password"
+              data-lpignore="true"
+              data-1p-ignore="true"
+              value={hpRefToken}
+              onChange={(e) => setHpRefToken(e.target.value)}
             />
           </div>
 

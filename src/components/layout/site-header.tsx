@@ -20,21 +20,16 @@ export function SiteHeader() {
       <Container className="relative flex h-16 items-center justify-between gap-6 sm:h-20">
         <Link
           href="/"
-          className="group inline-flex items-center gap-3 focus-visible:outline-offset-4"
+          className="inline-flex items-center gap-3 focus-visible:outline-offset-4"
         >
           <span
             aria-hidden="true"
-            className="grid size-9 place-items-center rounded-sm border-[1.5px] border-line bg-foreground font-mono text-label font-semibold text-background transition-colors duration-200 ease-out-expo group-hover:bg-accent group-hover:text-accent-foreground"
+            className="grid size-9 place-items-center rounded-md bg-accent font-sans text-sm font-bold tracking-tight text-white"
           >
             ER
           </span>
-          <span className="flex flex-col gap-0.5">
-            <span className="font-sans text-sm font-semibold leading-none tracking-tight text-foreground">
-              {siteConfig.name}
-            </span>
-            <span className="font-mono text-[0.6875rem] uppercase leading-none tracking-[0.08em] text-muted">
-              {siteConfig.role}
-            </span>
+          <span className="font-sans text-base font-semibold tracking-tight text-foreground">
+            {siteConfig.name}
           </span>
         </Link>
 

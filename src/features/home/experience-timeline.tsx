@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { Calendar, MapPin } from "lucide-react";
+import { ArrowUpRight, Calendar, MapPin } from "lucide-react";
 
 import { Heading, Label, Text } from "@/components/ui/typography";
 import { cn } from "@/lib/cn";
@@ -199,6 +199,24 @@ export function ExperienceTimeline({ items }: ExperienceTimelineProps) {
                   </li>
                 ))}
               </ul>
+
+              {active.links && active.links.length > 0 && (
+                <div className="flex flex-wrap gap-4 border-t border-line-subtle pt-4">
+                  {active.links.map((link) => (
+                    <a
+                      key={link.href}
+                      href={link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 font-mono text-label uppercase text-accent transition-colors hover:text-foreground"
+                    >
+                      <span>{link.label}</span>
+                      <ArrowUpRight aria-hidden="true" className="size-3.5" />
+                      <span className="sr-only">(opens in a new tab)</span>
+                    </a>
+                  ))}
+                </div>
+              )}
             </motion.div>
           </AnimatePresence>
         </div>

@@ -1,4 +1,4 @@
-import { ArrowDownRight, Gamepad2 } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight } from "lucide-react";
 
 import { ButtonLink } from "@/components/ui/button";
 import { Reveal } from "@/components/ui/reveal";
@@ -34,15 +34,17 @@ export function HeroSection() {
 
           <div className="flex flex-wrap items-center gap-3.5 pt-2">
             <ButtonLink href="/#work" variant="primary">
-              Explore work
+              Explore My Work
               <ArrowDownRight aria-hidden="true" className="size-4" />
             </ButtonLink>
-            <ButtonLink href="/play" variant="accent">
-              <Gamepad2 aria-hidden="true" className="size-4" />
-              Play Bug Blitz
-            </ButtonLink>
-            <ButtonLink href="/#contact" variant="secondary">
-              Get in touch
+            {github && (
+              <ButtonLink href={github.href} external variant="secondary">
+                View GitHub
+                <ArrowUpRight aria-hidden="true" className="sr-only" />
+              </ButtonLink>
+            )}
+            <ButtonLink href="/#contact" variant="accent">
+              Get In Touch
             </ButtonLink>
           </div>
         </div>

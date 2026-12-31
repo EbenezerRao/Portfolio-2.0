@@ -67,7 +67,9 @@ export default async function ProjectCaseStudyPage({
       {/* Header */}
       <header className="flex flex-col gap-5 border-b border-line-subtle pb-10">
         <div className="flex flex-wrap items-center gap-3">
-          <Label tone="accent">Engineering Case Study</Label>
+          <Label tone="accent">
+            {project.category ?? "Engineering Case Study"}
+          </Label>
           <span aria-hidden="true" className="text-muted">·</span>
           <Label>{project.year}</Label>
           <span aria-hidden="true" className="text-muted">·</span>
@@ -119,8 +121,13 @@ export default async function ProjectCaseStudyPage({
             )}
           </section>
 
+          <section className="flex flex-col gap-3 rounded-md border border-line-subtle bg-surface p-6 lg:col-span-12">
+            <Label tone="accent">04 · My Contribution</Label>
+            <Text className="max-w-prose leading-relaxed">{cs.myContribution}</Text>
+          </section>
+
           <section className="flex flex-col gap-3 rounded-md border border-line-subtle bg-surface p-6 lg:col-span-6">
-            <Label tone="accent">04 · Technology Choices</Label>
+            <Label tone="accent">05 · Technology Choices</Label>
             <ul className="flex flex-col gap-2.5">
               {cs.technologyChoices.map((item) => (
                 <li key={item} className="flex gap-2.5 text-sm leading-relaxed text-foreground">
@@ -132,7 +139,7 @@ export default async function ProjectCaseStudyPage({
           </section>
 
           <section className="flex flex-col gap-3 rounded-md border border-line-subtle bg-surface p-6 lg:col-span-6">
-            <Label tone="accent">05 · Challenges &amp; Trade-offs</Label>
+            <Label tone="accent">06 · Engineering Challenges &amp; Trade-offs</Label>
             <ul className="flex flex-col gap-2.5">
               {cs.tradeoffs.map((item) => (
                 <li key={item} className="flex gap-2.5 text-sm leading-relaxed text-foreground">
@@ -144,7 +151,7 @@ export default async function ProjectCaseStudyPage({
           </section>
 
           <section className="flex flex-col gap-3 rounded-md border border-line-subtle bg-surface-sunken p-6 lg:col-span-12">
-            <Label tone="accent">06 · Results &amp; Lessons Learned</Label>
+            <Label tone="accent">07 · Results &amp; Learnings</Label>
             <ul className="flex flex-col gap-2.5">
               {cs.results.map((item) => (
                 <li key={item} className="flex gap-2.5 text-sm leading-relaxed text-foreground">

@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import {
@@ -394,18 +395,71 @@ export function EngineeringLabSection() {
                       <Text size="sm" tone="muted" className="leading-relaxed">
                         {item.summary}
                       </Text>
+                      {(item.whyExplored || item.learned) && (
+                        <dl className="flex flex-col gap-2 border-t border-line-subtle pt-3 text-xs leading-relaxed">
+                          {item.whyExplored && (
+                            <div>
+                              <dt className="inline font-mono uppercase tracking-[0.06em] text-muted">
+                                Why:{" "}
+                              </dt>
+                              <dd className="inline text-foreground/90">
+                                {item.whyExplored}
+                              </dd>
+                            </div>
+                          )}
+                          {item.learned && (
+                            <div>
+                              <dt className="inline font-mono uppercase tracking-[0.06em] text-accent">
+                                Learned:{" "}
+                              </dt>
+                              <dd className="inline text-foreground/90">
+                                {item.learned}
+                              </dd>
+                            </div>
+                          )}
+                        </dl>
+                      )}
                     </div>
 
-                    <ul className="flex flex-wrap gap-1.5 border-t border-line-subtle pt-3">
-                      {item.tags.map((tag) => (
-                        <li
-                          key={tag}
-                          className="rounded-sm border border-line-subtle bg-surface-sunken px-2 py-0.5 font-mono text-[0.6875rem] text-foreground"
-                        >
-                          {tag}
-                        </li>
-                      ))}
-                    </ul>
+                    <div className="flex flex-col gap-3 border-t border-line-subtle pt-3">
+                      <ul className="flex flex-wrap gap-1.5">
+                        {item.tags.map((tag) => (
+                          <li
+                            key={tag}
+                            className="rounded-sm border border-line-subtle bg-surface-sunken px-2 py-0.5 font-mono text-[0.6875rem] text-foreground"
+                          >
+                            {tag}
+                          </li>
+                        ))}
+                      </ul>
+                      {item.link &&
+                        (item.link.external ? (
+                          <a
+                            href={item.link.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex w-fit items-center gap-1 font-mono text-label uppercase text-foreground transition-colors hover:text-accent"
+                          >
+                            <span>{item.link.label}</span>
+                            <ArrowUpRight
+                              aria-hidden="true"
+                              className="size-3.5"
+                            />
+                            <span className="sr-only">(opens in a new tab)</span>
+                          </a>
+                        ) : (
+                          <Link
+                            href={item.link.href}
+                            className="inline-flex w-fit items-center gap-1 font-mono text-label uppercase text-accent transition-colors hover:text-foreground"
+                          >
+                            <span>{item.link.label}</span>
+                            <ArrowUpRight
+                              aria-hidden="true"
+                              className="size-3.5"
+                            />
+                          </Link>
+                        ))}
+                    </div>
                   </motion.article>
                 ))}
               </AnimatePresence>

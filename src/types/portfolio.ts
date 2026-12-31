@@ -48,6 +48,8 @@ export interface ProjectCaseStudy {
   problem: string;
   approach: string;
   architecture: string;
+  /** What Ebenezer personally designed, implemented, or maintained. */
+  myContribution: string;
   technologyChoices: readonly string[];
   tradeoffs: readonly string[];
   results: readonly string[];
@@ -57,6 +59,8 @@ export interface Project {
   /** URL-safe identifier used for `/projects/[slug]`. */
   slug: string;
   title: string;
+  /** Domain label shown in overview & case study header. */
+  category?: string;
   /** One-line problem/outcome summary. */
   tagline: string;
   /** Longer architectural description for the detail view. */
@@ -93,6 +97,8 @@ export interface ExperienceItem {
   /** Key responsibilities or engineering outcomes. */
   highlights: readonly string[];
   stack: readonly string[];
+  /** Verified supporting links (publications, repositories, profiles). */
+  links?: readonly { label: string; href: string }[];
 }
 
 export interface CapabilityGroup {
@@ -101,5 +107,14 @@ export interface CapabilityGroup {
   title: string;
   /** One-sentence framing of how this capability is applied. */
   description: string;
+  /** Core engineering principle guiding this layer. */
+  philosophy?: string;
+  /** Key architectural trade-off navigated in practice. */
+  tradeoff?: string;
+  /** Real project demonstrating this capability. */
+  exampleProject?: {
+    title: string;
+    href: string;
+  };
   items: readonly string[];
 }

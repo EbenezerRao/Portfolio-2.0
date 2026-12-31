@@ -51,8 +51,18 @@ export interface LabItem {
   id: string;
   category: LabCategory;
   title: string;
-  status: string;
+  status: "Experiment" | "Prototype" | "Exploring" | "Completed" | "Active Build";
   summary: string;
+  /** Why this technical area was explored. */
+  whyExplored?: string;
+  /** Key takeaway or lesson from building/testing it. */
+  learned?: string;
+  /** Optional repository or in-app demonstration link. */
+  link?: {
+    label: string;
+    href: string;
+    external?: boolean;
+  };
   tags: readonly string[];
   isSample?: boolean;
 }

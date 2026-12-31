@@ -9,6 +9,9 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
+  alternates: {
+    canonical: "/",
+  },
   title: {
     default: siteConfig.name,
     template: `%s — ${siteConfig.name}`,
@@ -43,7 +46,13 @@ const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem('portfolio
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" id="top" className={fontVariables} suppressHydrationWarning>
+    <html
+      lang="en"
+      id="top"
+      data-scroll-behavior="smooth"
+      className={fontVariables}
+      suppressHydrationWarning
+    >
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>

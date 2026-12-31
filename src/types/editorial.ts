@@ -100,8 +100,14 @@ export interface LabProject {
   status?: string;
   featured?: boolean;
   overview: string;
+  problem?: string;
+  solution?: string;
+  architecture?: string;
+  myContribution?: string;
   features: readonly string[];
   engineeringDetails: readonly string[];
+  challenges?: readonly string[];
+  results?: readonly string[];
   /** Only populated when explicitly documented in repository evidence. */
   limitationsOrNotes?: readonly string[];
   /** Optional authentic SQL/code excerpt directly from the repository. */
